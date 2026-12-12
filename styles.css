@@ -1074,3 +1074,7 @@ body.is-locked{ overflow:hidden; }
   .footer-col:last-child{ grid-column:1 / -1; }
   .footer-bottom{ flex-direction:column; text-align:center; }
 }
+
+/* Pictures carry their real width and height in the HTML so the page does not jump while they load.
+   This keeps those numbers from ever stretching a picture: any rule that sets a height still wins. */
+:where(img[width][height]) { height: auto; }
