@@ -526,6 +526,8 @@ class ServiceModals {
    ------------------------------------------------------------
    Single source of truth: edit a workshop here and it updates
    the workshop cards AND the registration dropdown.
+   Add registerUrl to send a workshop's button to an outside
+   registration + payment page instead of the form below.
    ============================================================ */
 
 const TRAINING_SEASON = [
@@ -583,6 +585,7 @@ const TRAINING_SEASON = [
     fee: '$220', feeNote: 'per day, CEUs included',
     ces: '12 CEs · 6 per day · APT, SW & MHC',
     description: 'Children who have lived in unsafe environments, with inconsistent or impaired caregivers, or who have endured multiple losses may not be able to overcome these traumatic experiences without intervention. Based on the Theraplay model, attachment-based play activities focus on the parent-child relationship as a vehicle to heal problems of trust, hyperarousal and connection in both children and parents.',
+    registerUrl: 'https://dafna-lender-llc.mykajabi.com/attachment-based-play-therapy-training-jan-2027',
     feature: true,
     guest: true
   },
@@ -629,7 +632,9 @@ class TrainingSeason {
         ${w.details ? `<a href="${w.details}" class="w-more">Course details &rarr;</a>` : ''}
         <div class="w-foot">
           <span class="w-price">${w.fee}<small>${w.feeNote} · ${w.ces}</small></span>
-          <button type="button" class="btn btn-solid btn-sm" data-workshop="${w.id}">Register</button>
+          ${w.registerUrl
+            ? `<a href="${w.registerUrl}" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Register &amp; pay</a>`
+            : `<button type="button" class="btn btn-solid btn-sm" data-workshop="${w.id}">Register</button>`}
         </div>
       </article>
     `).join('');
@@ -769,6 +774,15 @@ const TEAM_DATA = {
       'Beatrice embraces cultural differences, while pulling from her own personal experiences, in order to explore your life together and tackle the present challenges. Reach out today to begin your journey!'
     ],
     highlights: ['Serves toddlers through adolescents, families, and couples','Child and adolescent play interventions','Individuals with disabilities; women and maternal care','Grief, trauma, and high-functioning behaviors','Client-centered, humanistic approach']
+  },
+  'jason-vasquez': {
+    name: 'Jason Vasquez', credentials: 'LMSW, Licensed Master Social Worker', photo: 'https://photos.psychologytoday.com/3ec96fca-da5c-4eac-8dcf-0d4caa3e592d/1/320x400.png',
+    bio: [
+      'Jason Vasquez is a Licensed Master Social Worker with 8 years of experience supporting children, adolescents, adults, couples, and families. He has extensive experience with LGBTQIA+ clients, and his work is trauma-informed and culturally responsive.',
+      'His approach is rooted in psychodynamic therapy, which looks at how earlier experiences and relationships influence life today. He adds CBT, Motivational Interviewing, and DBT- and Gottman-informed tools to fit each person.',
+      'Sessions with Jason are warm and collaborative, and they move at a pace that works for the client.'
+    ],
+    highlights: ['8 years with children, teens, adults, and families','LGBTQIA+ affirming care','Individual and couples therapy','Anxiety, depression, ADHD, and school or behavioral concerns','Psychodynamic, CBT, and play therapy']
   }
 };
 
