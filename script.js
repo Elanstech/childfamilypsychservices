@@ -633,7 +633,7 @@ class TrainingSeason {
         <div class="w-foot">
           <span class="w-price">${w.fee}<small>${w.feeNote} · ${w.ces}</small></span>
           ${w.registerUrl
-            ? `<a href="${w.registerUrl}" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Register &amp; pay</a>`
+            ? `<a href="${w.registerUrl}" target="_blank" rel="noopener" class="btn btn-solid btn-sm">Register&nbsp;&amp;&nbsp;pay</a>`
             : `<button type="button" class="btn btn-solid btn-sm" data-workshop="${w.id}">Register</button>`}
         </div>
       </article>
