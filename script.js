@@ -582,7 +582,8 @@ const TRAINING_SEASON = [
     title: 'Building Healthy Relationships for Children Through Attachment-Based Play Therapy',
     presenter: 'Dafna Lender — guest presenter',
     level: 'Intermediate',
-    fee: '$220', feeNote: 'per day, CEUs included',
+    time: '9am–4pm',
+    fee: '$400', feeNote: 'both days, or 2 payments of $200',
     ces: '12 CEs · 6 per day · APT, SW & MHC',
     description: 'Children who have lived in unsafe environments, with inconsistent or impaired caregivers, or who have endured multiple losses may not be able to overcome these traumatic experiences without intervention. Based on the Theraplay model, attachment-based play activities focus on the parent-child relationship as a vehicle to heal problems of trust, hyperarousal and connection in both children and parents.',
     registerUrl: 'https://dafna-lender-llc.mykajabi.com/attachment-based-play-therapy-training-jan-2027',
@@ -625,6 +626,7 @@ class TrainingSeason {
         <div class="w-meta">
           <span class="w-tag tag-level">${w.level}</span>
           ${w.guest ? '<span class="w-tag tag-guest">Guest presenter</span>' : '<span class="w-tag">8:30am–4pm</span>'}
+          ${w.time ? `<span class="w-tag">${w.time}</span>` : ''}
         </div>
         <h4>${w.title}</h4>
         <p>${w.description}</p>
